@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="lo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAOBIZ - ລະບົບຈັດການສິນຄ້າ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">LB</div>
+      <div><strong>LAOBIZ</strong><small>ຈັດການສິນຄ້າ</small></div>
+    </div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard"><span>▦</span> ພາບລວມ</button>
+      <button class="nav-item" data-view="inventory"><span>▣</span> ສິນຄ້າ</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <button class="menu-btn" id="menuBtn" aria-label="ເມນູ">☰</button>
+      <div>
+        <small>LAOBIZ AI HUB</small>
+        <h1 id="pageTitle">ພາບລວມສິນຄ້າ</h1>
+      </div>
+      <button class="primary" id="addProductBtn">+ ເພີ່ມສິນຄ້າ</button>
+    </header>
+
+    <section id="dashboardView" class="view active">
+      <div class="kpis">
+        <article class="kpi"><span>ສິນຄ້າທັງໝົດ</span><strong id="totalProducts">0</strong></article>
+        <article class="kpi"><span>ຈຳນວນໃນສາງ</span><strong id="totalStock">0</strong></article>
+        <article class="kpi"><span>ມູນຄ່າສາງ</span><strong id="stockValue">₭0</strong></article>
+        <article class="kpi warning"><span>ສິນຄ້າໃກ້ໝົດ</span><strong id="lowStock">0</strong></article>
+      </div>
+
+      <div class="grid">
+        <article class="panel">
+          <div class="panel-head"><div><h2>ສິນຄ້າໃກ້ໝົດ</h2><p>ຕ້ອງເຕີມສະຕັອກ</p></div></div>
+          <div id="lowStockList" class="list"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h2>ສິນຄ້າລ່າສຸດ</h2><p>ບັນທຶກໄວ້ລ່າສຸດ</p></div></div>
+          <div id="recentProducts" class="list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="inventoryView" class="view">
+      <div class="toolbar">
+        <input id="searchInput" class="input" placeholder="ຄົ້ນຫາສິນຄ້າ ຫຼື SKU">
+        <select id="stockFilter" class="input">
+          <option value="all">ສະຖານະທັງໝົດ</option>
+          <option value="ok">ພຽງພໍ</option>
+          <option value="low">ໃກ້ໝົດ</option>
+          <option value="out">ໝົດສະຕັອກ</option>
+        </select>
+        <button class="secondary" id="exportBtn">ສົ່ງອອກ JSON</button>
+      </div>
+      <div class="table-wrap panel">
+        <table>
+          <thead><tr><th>ສິນຄ້າ</th><th>SKU</th><th>ຕົ້ນທຶນ</th><th>ລາຄາຂາຍ</th><th>ຄົງເຫຼືອ</th><th>ສະຖານະ</th><th></th></tr></thead>
+          <tbody id="productTable"></tbody>
+        </table>
+        <div id="emptyState" class="empty hidden">ຍັງບໍ່ມີສິນຄ້າ</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="productModal" role="dialog" aria-modal="true">
+    <div class="backdrop" data-close></div>
+    <form class="modal-card" id="productForm">
+      <div class="modal-head"><div><h2 id="modalTitle">ເພີ່ມສິນຄ້າ</h2><p>ກະລຸນາເພີ່ມຂໍ້ມູນສິນຄ້າ</p></div><button type="button" class="close" data-close>×</button></div>
+      <div class="modal-body">
+        <input type="hidden" id="productId">
+        <label>ຊື່ສິນຄ້າ *<input id="productName" class="input" required></label>
+        <label>SKU<input id="productSku" class="input" placeholder="TS-001"></label>
+        <label>ປະເພດ<input id="productCategory" class="input" placeholder="ເຄື່ອງແຕ່ງກາຍ"></label>
+        <label>ຕົ້ນທຶນ (₭)<input id="productCost" type="number" min="0" value="0" class="input"></label>
+        <label>ລາຄາຂາຍ (₭)<input id="productPrice" type="number" min="0" value="0" class="input"></label>
+        <label>ຈຳນວນໃນສາງ<input id="productStock" type="number" min="0" value="0" class="input"></label>
+        <label>ຈຸດແຈ້ງເຕືອນ<input id="productMinStock" type="number" min="0" value="5" class="input"></label>
+      </div>
+      <div class="modal-foot"><button type="button" class="secondary" data-close>ຍົກເລີກ</button><button class="primary" type="submit">ບັນທຶກ</button></div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
