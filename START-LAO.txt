@@ -1,0 +1,20 @@
+Waste to Wealth · EcoReturn Laos — GPS
+ແຕກໄຟລ໌ ZIP ກ່ອນ. ເປີດ index.html ດ້ວຍ Chrome ເພື່ອລອງໃຊ້ທັນທີ.
+ຖ້າຈະຂຶ້ນ Netlify ໃຫ້ໃສ່ແຕ່ index.html ໃນໂຟນເດີໃໝ່ ແລ້ວອັບໂຫຼດໂຟນເດີນັ້ນ.
+ແຜນທີ່ຖະໜົນຕ້ອງໃຊ້ເນັດ. ເປີດຜ່ານ HTTPS ຫຼື localhost ແລະ ອະນຸຍາດຕຳແໜ່ງເພື່ອທົດສອບ GPS.
+ຕູ້, ຄະແນນ, ການຈ່າຍເງິນ ແລະ ລາງວັນເປັນການຈຳລອງ.
+
+ແກ້ໂຄດໃນ VS Code
+1. ຕິດຕັ້ງ Node.js 24 ແລະ Python 3. ເປີດໂຟນເດີ Greenpoint ໃນ VS Code.
+2. ເປີດ Terminal ແລ້ວພິມ npm ci ເພື່ອດາວໂຫຼດແພັກເກດຄັ້ງທຳອິດ.
+3. ຫຼັງແກ້ໂຄດ ພິມ npm run build ເພື່ອສ້າງ index.html ຄືນໃໝ່.
+4. ຖ້າຈະທົດສອບເຊີບເວີ ໃຫ້ອ່ານ README.md ກ່ອນ ແລ້ວໃຊ້ npm start.
+
+app.jsx — ໜ້າຫຼັກ, ຕູ້ RVM, ກະເປົາເງິນ ແລະ ESG
+RealMap.jsx — GPS ແລະ ພິກັດທັງ 8 ຈຸດ
+Journey.jsx — ລາງວັນ ແລະ Passport
+Shop.jsx, market.mjs — ສິນຄ້າ, ກະຕ່າ ແລະ ຄຳສັ່ງຊື້
+Product.jsx, Gallery.jsx, Photos.js, art.jsx, atlas.webp — ຮູບປະກອບ ແລະ ຮູບຖ່າຍຕົວຢ່າງ
+style.css — ສີ, ຟອນ ແລະ ການຈັດໜ້າ
+server.mjs — ເຊີບເວີທົດລອງ ແລະ ຖານຂໍ້ມູນ PGlite
+build.py, build.cjs — ລວມໂຄດ, ຟອນ ແລະ ຮູບເຂົ້າໃນ HTML
